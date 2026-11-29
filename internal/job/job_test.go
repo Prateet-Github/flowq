@@ -28,6 +28,10 @@ func TestNewJob(t *testing.T) {
 	if len(job.Payload) == 0 {
 		t.Fatal("expected payload to be set")
 	}
+
+	if job.Priority != PriorityMedium {
+		t.Fatalf("expected priority medium, got %s", job.Priority)
+	}
 }
 
 func TestNewJobUniqueIDs(t *testing.T) {
@@ -83,9 +87,10 @@ func TestJobValidate(t *testing.T) {
 		{
 			name: "valid job",
 			job: &Job{
-				ID:    "job-1",
-				Type:  "task",
-				Queue: "default",
+				ID:       "job-1",
+				Type:     "task",
+				Queue:    "default",
+				Priority: PriorityMedium,
 			},
 			wantErr: false,
 		},
